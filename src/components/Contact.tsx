@@ -15,7 +15,7 @@ const contactInfo = [
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-20 sm:py-32 border-t border-node-green/10">
+    <section id="contact" className="py-20 sm:py-32 border-t border-yellow-500/10">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Title */}
@@ -26,7 +26,7 @@ const Contact = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <p className="text-sm font-semibold uppercase tracking-wider text-node-green">
+          <p className="text-sm font-semibold uppercase tracking-wider text-yellow-500">
             Connect with US
           </p>
           <h2 className="mt-2 text-4xl font-extrabold tracking-tight  sm:text-5xl">
@@ -45,10 +45,10 @@ const Contact = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1 * index }}
-                className="p-4 rounded-lg border border-node-green/20 hover:border-node-green transition-all duration-300"
+                className="p-4 rounded-lg border border-yellow-500/20 hover:border-yellow-500 transition-all duration-300"
               >
                 <Link href={item.href} target="_blank" rel="noopener noreferrer">
-                  <item.icon className="w-6 h-6 text-node-green mb-2" />
+                  <item.icon className="w-6 h-6 text-yellow-500 mb-2" />
                   <h3 className="text-lg font-bold">{item.title}</h3>
                   <p className="text-sm break-words">{item.value}</p>
                 </Link>
@@ -62,25 +62,25 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="lg:w-2/3 p-8 rounded-xl border border-node-green/30"
+            className="lg:w-2/3 p-8 rounded-xl border border-yellow-500/30"
           >
             <form action="#" method="POST" className="space-y-6">
               <input 
                 type="text" 
                 placeholder="Your Name" 
-                className="w-full p-3 rounded-lg border border-node-text-muted/30 focus:border-node-green focus:ring-1 focus:ring-node-green transition-colors text-node-text-light" 
+                className="w-full p-3 rounded-lg border border-node-text-muted/30 focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-colors text-node-text-light" 
                 required 
               />
               <input 
                 type="email" 
                 placeholder="Your Email" 
-                className="w-full p-3 rounded-lg border border-node-text-muted/30 focus:border-node-green focus:ring-1 focus:ring-node-green transition-colors text-node-text-light" 
+                className="w-full p-3 rounded-lg border border-node-text-muted/30 focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-colors text-node-text-light" 
                 required 
               />
               <textarea 
                 placeholder="Your Message" 
                 rows={5} 
-                className="w-full p-3 rounded-lg border border-node-text-muted/30 focus:border-node-green focus:ring-1 focus:ring-node-green transition-colors text-node-text-light" 
+                className="w-full p-3 rounded-lg border border-node-text-muted/30 focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-colors text-node-text-light" 
                 required 
               />
               
@@ -88,7 +88,7 @@ const Contact = () => {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto px-8 py-3 rounded-lg text-lg font-semibold bg-node-green text-node-dark shadow-green-glow transition-all duration-300 hover:bg-node-light-green/90"
+                className="w-full sm:w-auto px-8 py-3 rounded-lg text-lg font-semibold bg-yellow-500 text-black shadow-glow transition-all duration-300 hover:bg-yellow-400"
               >
                 Send Message
               </motion.button>

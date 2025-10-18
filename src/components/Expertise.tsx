@@ -49,7 +49,7 @@ const Expertise = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <p className="text-sm font-semibold uppercase tracking-wider text-node-green">
+          <p className="text-sm font-semibold uppercase tracking-wider text-yellow-500">
             Core Competencies
           </p>
           <h2 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -67,7 +67,7 @@ const Expertise = () => {
               whileInView="visible"
               viewport={{ once: true, amount: 0.4 }} // Trigger when 40% of the card is visible
               transition={{ duration: 0.6, delay: item.delay }}
-              className="group flex flex-col p-6 rounded-xl border shadow-xl hover:shadow-green-glow transition-all duration-500 ease-in-out"
+              className="group flex flex-col p-6 rounded-xl border shadow-xl hover:shadow-yellow-500/30 transition-all duration-500 ease-in-out"
             >
               {/* Icon */}
               <div className="flex-shrink-0">
@@ -76,7 +76,7 @@ const Expertise = () => {
 
               {/* Title */}
               <div className="mt-4">
-                <h3 className="text-2xl font-bold transition-colors duration-300 group-hover:text-node-green">
+                <h3 className="text-2xl font-bold transition-colors duration-300 group-hover:text-yellow-500">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-node-text-muted">
@@ -89,7 +89,7 @@ const Expertise = () => {
                 {item.keywords.map((keyword) => (
                   <span
                     key={keyword}
-                    className="inline-flex items-center rounded-full bg-node-green/10 px-3 py-1 text-xs font-medium text-node-green transition-colors duration-300 group-hover:bg-node-green/20"
+                    className="inline-flex items-center rounded-full bg-yellow-500/10 px-3 py-1 text-xs font-medium text-yellow-500 transition-colors duration-300 group-hover:bg-yellow-500/20"
                   >
                     {keyword}
                   </span>

@@ -1,27 +1,25 @@
-import { posts } from '@/data/blogData';
-import { notFound } from 'next/navigation';
-import { Metadata } from 'next';
 import AnimatedBlogPost from './AnimatedBlogPost';
+import { blogPosts } from '@/data/blogData';
+import { notFound } from 'next/navigation';
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
 
 export async function generateStaticParams() {
-  return posts.map((post) => ({ slug: post.slug }));
+  return blogPosts.map((post) => ({
+    slug: post.slug,
+  }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = posts.find((p) => p.slug === params.slug);
-  if (!post) return { title: 'Post Not Found' };
-
-  return {
-    title: `${post.title} | techAI.pk`,
-    description: post.excerpt,
-  };
-}
-
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = posts.find((p) => p.slug === params.slug);
-  if (!post) notFound();
+export default async function BlogPostPage({ params }: Props) {
+  const resolvedParams = await params;
+  const post = blogPosts.find((p) => p.slug === resolvedParams.slug);
+  if (!post) return notFound();
 
   return (
-    <AnimatedBlogPost post={post} />
+    <div className="py-16 px-4 md:px-8">
+      <AnimatedBlogPost post={post} />
+    </div>
   );
 }

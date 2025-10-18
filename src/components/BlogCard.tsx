@@ -1,9 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Post, iconMap } from '@/data/blogData';
-import { tagStyles } from '@/data/blogData'; // 🔹 Import tag styles
+import Image from 'next/image';
+import Link from 'next/link';
+import { CalendarDays, ArrowRight } from 'lucide-react';
+import { Post } from '@/data/blogData';
 
 type BlogCardProps = {
   post: Post;
@@ -11,14 +12,11 @@ type BlogCardProps = {
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
+  hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0 },
 };
 
 const BlogCard = ({ post, index }: BlogCardProps) => {
-  const Icon = iconMap[post.iconName];
-  if (!Icon) return null;
-
   return (
     <motion.div
       variants={cardVariants}
@@ -26,37 +24,44 @@ const BlogCard = ({ post, index }: BlogCardProps) => {
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group rounded-2xl border border-gray-200 dark:border-emerald-800 bg-white dark:bg-[#111] 
-                 p-6 shadow-sm hover:shadow-lg hover:shadow-emerald-100/50 dark:hover:shadow-emerald-900/30 
-                 transition-all duration-500 flex flex-col h-full"
+      className="group rounded-xl border border-[var(--border-color)] overflow-hidden bg-[var(--card-bg)] 
+                 shadow-sm hover:shadow-lg transition-all duration-300"
     >
-      <Link href={`/blog/${post.slug}`} className="block h-full">
-        <div className="flex justify-between items-start mb-4">
-          <Icon className="h-8 w-8 text-emerald-600 dark:text-emerald-400 transition-transform group-hover:scale-110" />
-          <span className="text-sm text-gray-500 dark:text-gray-400">{post.date}</span>
+      {/* ✅ Blog Thumbnail */}
+      <div className="relative w-full h-56 overflow-hidden">
+        <Image
+          src={post.image || 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f'}
+          alt={post.title}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-700"
+        />
+      </div>
+
+      {/* ✅ Blog Content */}
+      <div className="p-6 flex flex-col justify-between h-full">
+        <div>
+          <div className="flex items-center text-sm text-muted mb-2">
+            <CalendarDays className="w-4 h-4 mr-1 text-[var(--accent-color)]" />
+            {post.date}
+          </div>
+
+          <h3 className="text-xl font-semibold mb-2 text-[var(--text-color)] group-hover:text-[var(--accent-color)] transition-colors">
+            {post.title}
+          </h3>
+
+          <p className="text-muted text-sm line-clamp-3">{post.excerpt}</p>
         </div>
 
-        <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white 
-                       group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">
-          {post.title}
-        </h3>
-
-        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed flex-grow">
-          {post.excerpt}
-        </p>
-
-        <div className="mt-5 flex flex-wrap gap-2 pt-4 border-t border-gray-200 dark:border-gray-700">
-          {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium 
-                          ${tagStyles[tag] || 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200'}`}
-            >
-              #{tag}
-            </span>
-          ))}
+        <div className="mt-4">
+          <Link
+            href={`/blog/${post.slug}`}
+            className="inline-flex items-center text-[var(--accent-color)] font-medium text-sm hover:underline"
+          >
+            Read More
+            <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
-      </Link>
+      </div>
     </motion.div>
   );
 };

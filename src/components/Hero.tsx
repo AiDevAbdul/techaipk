@@ -12,7 +12,7 @@ const Hero = () => {
     <section id="home" className="pt-24 min-h-[90vh] flex items-center justify-center relative overflow-hidden">
       
       {/* Optional: Subtle technical pattern in background (if added later) */}
-      <div className="absolute inset-0 opacity-10 bg-repeat [background-image:radial-gradient(var(--color-node-green)_1px,transparent_0)] [background-size:20px_20px]"></div>
+      <div className="absolute inset-0 opacity-10 bg-repeat [background-image:radial-gradient(var(--color-secondary-yellow)_1px,transparent_0)] [background-size:20px_20px]"></div>
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 py-16 text-center">
         
@@ -31,7 +31,7 @@ const Hero = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.7 }}
-          className="text-3xl sm:text-4xl lg:text-5xl font-mono font-medium text-node-green mb-8"
+          className="text-3xl sm:text-4xl lg:text-5xl font-mono font-medium text-yellow-500 mb-8"
         >
           AI Engineer | Digital Strategist | Skills Enabler
         </motion.h2>
@@ -55,13 +55,13 @@ const Hero = () => {
         >
           <Link
             href="#projects"
-            className="flex items-center justify-center rounded-lg px-8 py-3 text-lg font-semibold bg-node-green text-node-dark shadow-green-glow transition-all duration-300 hover:bg-node-light-green/90"
+            className="flex items-center justify-center rounded-lg px-8 py-3 text-lg font-semibold bg-yellow-500 text-black shadow-glow transition-all duration-300 hover:bg-yellow-400"
           >
             <Zap className="mr-2 h-5 w-5" /> View Latest Projects
           </Link>
           <Link
             href="#experience"
-            className="flex items-center justify-center rounded-lg border border-node-green px-8 py-3 text-lg font-semibold text-node-green transition-colors duration-300 hover:bg-node-green/10"
+            className="flex items-center justify-center rounded-lg border border-yellow-500 px-8 py-3 text-lg font-semibold text-yellow-500 transition-colors duration-300 hover:bg-yellow-500/10"
           >
             <Users className="mr-2 h-5 w-5" /> Detailed Experience
           </Link>
@@ -73,7 +73,7 @@ const Hero = () => {
         initial={{ y: 10, opacity: 0 }}
         animate={{ y: [10, 0, 10], opacity: 1 }}
         transition={{ duration: 1.5, repeat: Infinity, delay: 2.0 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-node-green cursor-pointer"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-yellow-500 cursor-pointer"
         onClick={() => {
             document.getElementById('expertise')?.scrollIntoView({ behavior: 'smooth' });
         }}

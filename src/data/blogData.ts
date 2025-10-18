@@ -1,72 +1,44 @@
-import {
-  Code,
-  Cpu,
-  Zap,
-  Bot,
-  BookOpen,
-  Globe,
-  Terminal,
-  Brain,
-} from 'lucide-react';
+// src/data/blogData.ts
 
-// 🔹 Centralized color styling for tags (light + dark harmony)
-export const tagStyles: Record<string, string> = {
-  AI: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300',
-  NextJS: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
-  Tailwind: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300',
-  Default: 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200',
-};
+import { LucideIcon } from 'lucide-react';
 
-
-// 🔹 Exported icons map for dynamic rendering
-export const iconMap: Record<string, React.ComponentType<any>> = {
-  Code,
-  Cpu,
-  Zap,
-  Bot,
-  BookOpen,
-  Globe,
-  Terminal,
-  Brain,
-};
-
-// 🔹 Type definitions for clarity
 export type Post = {
   slug: string;
   title: string;
   excerpt: string;
   date: string;
+  iconName: string;
   tags: string[];
-  iconName: keyof typeof iconMap;
+  image: string;
 };
 
-// 🔹 Blog posts
-export const posts: Post[] = [
+export const iconMap: Record<string, LucideIcon> = {
+  // Example:
+  // lineChart: LineChart,
+  // code: Code,
+};
+
+export const blogPosts: Post[] = [
   {
-    slug: 'solving-nextjs-v4-integration',
-    title: 'Solving Next.js V4 Integration: The CSS-First Approach',
+    slug: 'ai-marketing-automation',
+    title: 'AI Marketing Automation',
     excerpt:
-      "A definitive guide to troubleshooting and fixing common integration issues when adopting Tailwind CSS V4’s new architecture in Next.js App Router projects.",
-    date: '2025-10-11',
-    tags: ['Tailwind V4', 'Next.js', 'V4 Architecture', 'PostCSS'],
-    iconName: 'Zap',
+      'How AI tools are transforming content strategy, campaign personalization, and analytics.',
+    date: 'October 10, 2025',
+    iconName: 'code',
+    tags: ['AI', 'Automation', 'Marketing'],
+    image:
+      'https://images.unsplash.com/photo-1526378722484-cc2b217ad3a6?auto=format&fit=crop&w=800&q=80',
   },
   {
-    slug: 'integrating-chatgpt-n8n',
-    title: 'Integrating ChatGPT & n8n for Advanced Marketing Automation',
+    slug: 'n8n-chatgpt-integration',
+    title: 'n8n + ChatGPT Integration',
     excerpt:
-      'Learn how to build powerful, scalable digital marketing workflows using AI models and no-code/low-code platforms like n8n for SMEs.',
-    date: '2025-09-28',
-    tags: ['AI', 'Digital Marketing', 'Automation', 'n8n'],
-    iconName: 'Brain',
-  },
-  {
-    slug: 'building-multilingual-gui-tools',
-    title: 'Building Multilingual GUI Tools with PyQt and Python',
-    excerpt:
-      'A technical deep-dive into developing desktop automation tools, focusing on complex scripts like Urdu/Arabic handling in PyQt applications.',
-    date: '2025-09-15',
-    tags: ['Python', 'PyQt', 'Automation', 'GUI'],
-    iconName: 'Terminal',
+      'Learn how to build automated workflows that combine ChatGPT and n8n for smarter task management.',
+    date: 'October 5, 2025',
+    iconName: 'lineChart',
+    tags: ['n8n', 'ChatGPT', 'Integration'],
+    image:
+      'https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=800&q=80',
   },
 ];

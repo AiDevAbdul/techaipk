@@ -124,7 +124,7 @@ const Experience = () => {
                     <h3 className="mt-1 text-xl font-bold text-[var(--text-color)]">
                       {item.title}
                     </h3>
-                    <p className={`text-accent font-medium mb-3 ${item.type === 'education' ? 'text-[var(--color-node-light-green)]' : ''}`}>
+                    <p className={`text-accent font-medium mb-3 ${item.type === 'education' ? 'text-yellow-500' : ''}`}>
                       {item.company}
                     </p>
                     
